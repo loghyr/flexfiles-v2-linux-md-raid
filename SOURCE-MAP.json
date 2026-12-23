@@ -1,0 +1,89 @@
+{
+  "source": "draft-haynes-nfsv4-flexfiles-v2.md",
+  "source_commit": "c3bf1ac8c101",
+  "source_sha256": "c537369c8c9b3f78aaa03dd55b7e40583ec9dfe8cefeb5a1b0482d2b968b62f3",
+  "document": "draft-haynes-nfsv4-flexfiles-v2-linux-md-raid",
+  "editorial_rewrites": [
+    [
+      "wire format revision in this document:",
+      "wire format revision in the Reed-Solomon specification:"
+    ]
+  ],
+  "publication_wording_rules": [
+    [
+      "\\b(this)(\\s+)draft(\\s+extends)\\b",
+      "\\1\\2specification\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft(\\s+(?:uses|allows))\\b",
+      "\\1\\2protocol\\3"
+    ],
+    [
+      "\\b(this)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(proxy[ -]server)(\\s+)draft\\b",
+      "\\1\\2document"
+    ],
+    [
+      "\\b(either)(\\s+)draft\\b",
+      "\\1\\2document"
+    ]
+  ],
+  "sections": [
+    {
+      "heading": "FFV2_ENCODING_LINUX_MD_RAID",
+      "owner": "linux-md-raid",
+      "level": 2,
+      "sha256": "ea808d4a292ed80f785e5568834c147b225f348c5b4e4e710dacad1fb6b3f4c9"
+    },
+    {
+      "heading": "Overview",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "53e83498a515ddd88de2b12bff50eb944d34a853e3a81482dddc3eebbbc3a9db"
+    },
+    {
+      "heading": "LINUX_MD_RAID Galois Field Arithmetic",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "11daaef4b2f4d2724d79e644f776d7ac4ed0a1d73002e69e82ec30d9ac923fa3"
+    },
+    {
+      "heading": "LINUX_MD_RAID Encoding",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "6dfa1a53714461b25af5c241a55d130b9a1c6b1fd2f4e94d89dcd7ac6555db93"
+    },
+    {
+      "heading": "LINUX_MD_RAID Recovery",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "7d6d1caeebab7c511b433ea623dd4dc27d3a4ac0c4a2ad93c2387ecfad57abbb"
+    },
+    {
+      "heading": "LINUX_MD_RAID Interoperability",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "ea561677c1a2d4ae2dba9f96ce462bbff2a0e06d68e3937aabefaeec597263ca"
+    },
+    {
+      "heading": "LINUX_MD_RAID Interoperability Test Vectors",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "9b1f73a60696fbf2a6711b29892a8ad4d134d351a50cf940e738dbffc6b1abf4"
+    },
+    {
+      "heading": "LINUX_MD_RAID Shard Sizes",
+      "owner": "linux-md-raid",
+      "level": 3,
+      "sha256": "f10c55d56ce6d82834fb11d90a8991de921d7fc171cd4c92261d33aa02831efc"
+    },
+    {
+      "heading": "Requirements Language",
+      "owner": "all",
+      "treatment": "BCP 14 boilerplate"
+    }
+  ]
+}
