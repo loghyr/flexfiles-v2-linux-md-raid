@@ -1,5 +1,5 @@
 ---
-title: Linux md RAID Encoding for the Flexible File Version 2 Layout Type
+title: Linux md RAID Encoding
 abbrev: Linux md RAID Encoding
 docname: draft-haynes-nfsv4-flexfiles-v2-linux-md-raid-latest
 category: std
@@ -28,30 +28,8 @@ author:
   email: loghyr@gmail.com
   org: Hammerspace
 normative:
-  I-D.haynes-nfsv4-flexfiles-v2:
-    title: Parallel NFS (pNFS) Flexible File Layout Version 2
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-10
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-10
-    display: BASE
-  I-D.haynes-nfsv4-flexfiles-v2-chunks:
-    title: Chunk Substrate and Operations for the Flexible File Version 2 Layout
-      Type
-    author:
-    - ins: T. Haynes
-      name: Thomas Haynes
-    seriesinfo:
-      Internet-Draft: draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    date: '2026-12-24'
-    target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-chunks-00
-    display: CHUNKS
   I-D.haynes-nfsv4-flexfiles-v2-encoding-registry:
-    title: Encoding Framework and Registry for the Flexible File Version 2 Layout
-      Type
+    title: Encoding Framework and Registry
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -61,8 +39,7 @@ normative:
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-encoding-registry-00
     display: ENCODINGS
   I-D.haynes-nfsv4-flexfiles-v2-rs-vandermonde:
-    title: Reed-Solomon Vandermonde Encoding for the Flexible File Version 2
-      Layout Type
+    title: Reed-Solomon Vandermonde Encoding
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -72,7 +49,7 @@ normative:
     target: https://datatracker.ietf.org/doc/html/draft-haynes-nfsv4-flexfiles-v2-rs-vandermonde-00
     display: RS
   I-D.haynes-nfsv4-flexfiles-v2-xor-parity:
-    title: XOR Parity Encoding for the Flexible File Version 2 Layout Type
+    title: XOR Parity Encoding
     author:
     - ins: T. Haynes
       name: Thomas Haynes
@@ -104,9 +81,7 @@ submissiontype: IETF
 
 --- abstract
 
-This document specifies the Linux md RAID encoding for the Flexible File Version 2 Layout Type.
-It is part of a family of specifications extending Parallel NFS
-(pNFS), which separates metadata management from data access.
+This document specifies the Linux md RAID encoding on byte blocks.
 
 --- note_Note_to_Readers
 
@@ -117,18 +92,16 @@ consensus. Source and discussion information appear above.
 
 # Introduction
 
-Parallel NFS (pNFS) separates file metadata management from data
-access on storage devices. This document specifies the Linux md RAID encoding for the Flexible File Version 2 Layout Type.
+An encoding maps input bytes to an ordered collection of output shards.
+Consuming protocols define parameter
+carriage, framing, placement, access control, and repair operations.
 
-The layout and chunk protocol are specified in
-{{I-D.haynes-nfsv4-flexfiles-v2}} and
-{{I-D.haynes-nfsv4-flexfiles-v2-chunks}}.
+In this document, k and m denote data and redundancy shard counts;
+replication uses N for the copy count. The design motivation is
+recorded in {{I-D.haynes-nfsv4-flexfiles-v2-requirements}}.
 
-The encoding framework and registry are specified in
+The encoding framework and registry are defined in
 {{I-D.haynes-nfsv4-flexfiles-v2-encoding-registry}}.
-
-In this document, k is the number of data shards and m is the
-number of parity shards in an encoded stripe.
 
 # Requirements Language
 
@@ -270,20 +243,22 @@ at m=2.
 ## LINUX_MD_RAID Shard Sizes
 
 All LINUX_MD_RAID shards (data, P, Q) are exactly shard_len
-bytes.  chunk_size equals shard_len for every mirror in the
-layout.  Total storage overhead is `2/k` of payload.  The
+bytes. Total storage overhead is `2/k` of payload.  The
 worked configurations are those of RS_VANDERMONDE at m = 2:
 see {{Section 3.8 of I-D.haynes-nfsv4-flexfiles-v2-rs-vandermonde}}.
 
 # Security Considerations
 
-An encoding provides redundancy against data loss. It does not
-authenticate a writer or establish the integrity of reconstructed
-data. The chunk checksum, authorization, and repair validation
-requirements in {{I-D.haynes-nfsv4-flexfiles-v2-chunks}} and
-{{I-D.haynes-nfsv4-flexfiles-v2}} apply to each encoding defined here.
-An implementation validates the layout's geometry and bounds
-before allocating buffers or processing encoded data.
+Redundancy does not authenticate an encoder or establish the integrity
+of reconstructed content. These transformations supply no access
+control, transport protection, or version-selection mechanism.
+Consuming protocols provide those mechanisms where required.
+
+Implementations MUST validate parameter bounds, shard indices, lengths,
+and arithmetic before allocating buffers or processing encoded input.
+Resource limits MUST account for the encoded output and reconstruction
+working space. Invalid input MUST NOT cause unchecked allocation or
+out-of-bounds access.
 
 # IANA Considerations
 
